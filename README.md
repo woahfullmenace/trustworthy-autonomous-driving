@@ -1,8 +1,37 @@
-# Interpretable and Risk-Aware Autonomous Driving Decisions
+# Interpretable road-scene classification with human suggestions
 
-Coursework prototype: road image -> five human-readable concepts -> shallow decision tree -> STOP / SLOW / GO, with uncertainty-aware REQUEST HUMAN CONTROL.
+Photograph -> ResNet18 -> five human-readable concepts -> shallow decision tree -> STOP / SLOW / GO **category**. This coursework prototype does not control a vehicle. Uncertain concept predictions can produce **REQUEST HUMAN SUGGESTION**.
 
-The project provides a local Python environment, GPU verification, a reproducible Cityscapes inspection subset, and versioned heuristic concept labels with a training-only visual audit. Proxy action labels, experimental splits, model training, and evaluation are subsequent milestones. The supplied proposal is preserved in `docs/PROJECT_PROPOSAL.pdf` and transcribed in `PROJECT_PROPOSAL.md`.
+The core experiments, simulated intervention, validation-selected abstention, held-out evaluation, corruption tests and local demo are complete. Start with the [final report](docs/FINAL_REPORT.md), [machine-readable results](docs/FINAL_RESULTS.json), and [implementation checklist](docs/IMPLEMENTATION_CHECKLIST.md).
+
+## Open the local demonstration
+
+From the recovered Desktop repository, run:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/build_demo.py --serve
+```
+
+Open http://127.0.0.1:8765. Select a validation photograph, inspect concepts and tree questions, and suggest different concept values. The original probabilities and uncertainty request remain visible. This uses saved predictions, not live retraining. Stop the local server with Ctrl+C. The page and data stay on your computer.
+
+## Main findings
+
+- Balanced concept pipeline: **86.49% test accuracy, 0.5859 macro F1**, detecting 1/3 STOP examples. The direct classifier has the same accuracy but predicts only SLOW (macro F1 0.3092).
+- Simulated single-concept corrections fix 8/10 original test errors but cause four new errors, reaching **91.89% annotation-assisted accuracy**.
+- The selected 0.03 uncertainty width requests suggestions for 9/74 test examples. Retained error is **13.85%**, slightly worse than 13.51% without abstention.
+- Strong blur reduces balanced accuracy to **54.05%**. Confident errors can escape the uncertainty rule.
+
+These results measure agreement with synthetic rules, not correct real-world driving. The submitted proposal and historical reports are preserved; the sections below record the development workflow. Do not regenerate labels, change splits or tune settings using the now-evaluated test set.
+
+## Reproduce final evaluation
+
+```powershell
+.\.venv\Scripts\python.exe scripts/evaluate_abstention.py --run-dir outputs/abstention/reproduction
+.\.venv\Scripts\python.exe scripts/evaluate_final.py freeze
+.\.venv\Scripts\python.exe scripts/evaluate_final.py test --run-dir outputs/final_evaluation/reproduction
+```
+
+Use new output names. The evaluator verifies the frozen lock, source hashes and environment, and refuses changed settings. Checkpoints and datasets remain local and ignored by Git. See [abstention policy and results](docs/ABSTENTION.md).
 
 ## Local setup (Windows PowerShell)
 
@@ -32,7 +61,7 @@ Project/dataset/gtFine_trainvaltest.zip
 .\.venv\Scripts\python.exe scripts/prepare_data.py
 ```
 
-The script samples sorted filenames with seed 42: 400 official training images and 100 official validation images. This is an inspection subset, not a final train/validation/test assignment. Selection is not class-balanced. Class coverage and recording-sequence grouping must be checked before the later experimental split is finalized. Official test images are excluded.
+The script samples sorted filenames with seed 42: 400 official training images and 100 official validation images. This is an inspection subset, not a final train/validation/test assignment. Selection is not class-balanced. Class coverage and recording-sequence grouping were checked for the frozen experimental split described below. Official test images are excluded.
 
 Selected RGB images and raw semantic label-ID masks are extracted under ignored `data/raw/cityscapes_subset/`. Original resolution and archive contents are preserved. ZIP CRC checks occur on selected member reads, every selected pair is decoded, dimensions and label IDs are checked, and SHA-256 hashes are saved in `data/manifests/subset.csv`. Reruns retain unchanged extracted files and reproduce the manifest with the same inputs/configuration. Only selected archive members are checked, not the entire archive.
 
@@ -61,7 +90,7 @@ For reproducibility checks, `--labels`, `--summary`, and `--output` accept alter
 .\.venv\Scripts\python.exe scripts/prepare_eligibility.py
 ```
 
-This validates existing metadata and keeps `concepts-v1.0` unchanged. It writes `data/manifests/eligibility.csv` (500 decisions: 490 eligible, 10 excluded), `eligibility_summary.json` (counts and hashes), and a persistent `inspection_registry.json`. Both future models will use the same eligible images and frozen experimental splits. Incomplete examples remain available for inspection; they are not automatically human-control targets.
+This validates existing metadata and keeps `concepts-v1.0` unchanged. It writes `data/manifests/eligibility.csv` (500 decisions: 490 eligible, 10 excluded), `eligibility_summary.json` (counts and hashes), and a persistent `inspection_registry.json`. Both models use the same eligible images and frozen experimental splits. Incomplete examples remain available for inspection; they are not automatically human-suggestion targets.
 
 The registry preserves 49 inspected images across 45 sequences. All 128 images in those sequences are flagged for exclusion from a future unseen test set. Official split names remain unchanged; experimental assignments are stored separately by the split command below. Initial registry creation requires the original ignored `outputs/data_verification.json`; subsequent runs use the registry alone. See [dataset policy](docs/DATASET_POLICY.md) for definitions, counts and limitations.
 
@@ -73,7 +102,7 @@ The registry preserves 49 inspected images across 45 sequences. All 128 images i
 
 The frozen `actions-v1.0` policy assigns STOP for a close obstacle; otherwise SLOW for a pedestrian, cyclist or unclear road; otherwise GO. Vehicle presence alone has no effect. The command validates eligibility provenance and writes `data/manifests/action_labels.csv` and `action_summary.json`: 490 targets (16 STOP, 428 SLOW, 46 GO). Ten ineligible examples receive no action.
 
-Open `outputs/actions/audit/index.html` for the 29 already-inspected eligible training examples, their concepts and reasons. See [action policy](docs/ACTION_POLICY.md) and [visual audit](docs/ACTION_AUDIT.md). These are synthetic targets, not expert driving decisions; traffic lights and motion are omitted. STOP support is limited. Experimental splits are frozen below; model training remains pending.
+Open `outputs/actions/audit/index.html` for the 29 already-inspected eligible training examples, their concepts and reasons. See [action policy](docs/ACTION_POLICY.md) and [visual audit](docs/ACTION_AUDIT.md). These are synthetic targets, not expert driving decisions; traffic lights and motion are omitted. STOP support is limited. Experimental splits and completed models are documented below.
 
 ## Frozen pilot experimental splits
 

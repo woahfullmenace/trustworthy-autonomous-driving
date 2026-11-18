@@ -1,0 +1,3271 @@
+{
+  "terminology": "REQUEST HUMAN SUGGESTION; synthetic category classification, not vehicle control",
+  "validation_abstention": {
+    "width": 0.03,
+    "total": 74,
+    "retained": 62,
+    "requests": 12,
+    "coverage": 0.8378378378378378,
+    "original_errors": 11,
+    "errors_rejected": 2,
+    "correct_rejected": 10,
+    "remaining_errors": 9,
+    "selective_error": 0.14516129032258066,
+    "undefined": null,
+    "accepted_metrics": {
+      "class_order": [
+        "STOP",
+        "SLOW",
+        "GO"
+      ],
+      "accuracy": 0.8548387096774194,
+      "macro_f1": 0.6293700242298373,
+      "classes": {
+        "STOP": {
+          "support": 3,
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.75
+        },
+        "SLOW": {
+          "support": 54,
+          "precision": 0.9245283018867925,
+          "recall": 0.9074074074074074,
+          "f1": 0.9158878504672897
+        },
+        "GO": {
+          "support": 5,
+          "precision": 0.25,
+          "recall": 0.2,
+          "f1": 0.2222222222222222
+        }
+      },
+      "confusion_matrix": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          2,
+          49,
+          3
+        ],
+        [
+          0,
+          4,
+          1
+        ]
+      ],
+      "stop_to_go_errors": 0,
+      "stop_recall": 1.0,
+      "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+      "slow_to_go_errors": 3
+    },
+    "accepted_confusion_matrix": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        2,
+        49,
+        3
+      ],
+      [
+        0,
+        4,
+        1
+      ]
+    ],
+    "stop_to_go_errors": 0,
+    "slow_to_go_errors": 3,
+    "by_target": {
+      "STOP": {
+        "accepted": 3,
+        "requested": 0
+      },
+      "SLOW": {
+        "accepted": 54,
+        "requested": 10
+      },
+      "GO": {
+        "accepted": 5,
+        "requested": 2
+      }
+    }
+  },
+  "test": {
+    "clean": {
+      "original": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.30917874396135264,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8648648648648649,
+              "recall": 1.0,
+              "f1": 0.927536231884058
+            },
+            "GO": {
+              "support": 7,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 0
+        },
+        "concepts": {
+          "concepts": {
+            "pedestrian_present": {
+              "positive": 53,
+              "negative": 21,
+              "tp": 53,
+              "tn": 1,
+              "fp": 20,
+              "fn": 0,
+              "precision": 0.726027397260274,
+              "recall": 1.0,
+              "f1": 0.8412698412698413,
+              "specificity": 0.047619047619047616,
+              "undefined": {}
+            },
+            "vehicle_present": {
+              "positive": 72,
+              "negative": 2,
+              "tp": 72,
+              "tn": 0,
+              "fp": 2,
+              "fn": 0,
+              "precision": 0.972972972972973,
+              "recall": 1.0,
+              "f1": 0.9863013698630136,
+              "specificity": 0.0,
+              "undefined": {}
+            },
+            "cyclist_present": {
+              "positive": 25,
+              "negative": 49,
+              "tp": 0,
+              "tn": 48,
+              "fp": 1,
+              "fn": 25,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "specificity": 0.9795918367346939,
+              "undefined": {}
+            },
+            "road_clear": {
+              "positive": 40,
+              "negative": 34,
+              "tp": 32,
+              "tn": 25,
+              "fp": 9,
+              "fn": 8,
+              "precision": 0.7804878048780488,
+              "recall": 0.8,
+              "f1": 0.7901234567901234,
+              "specificity": 0.7352941176470589,
+              "undefined": {}
+            },
+            "obstacle_close": {
+              "positive": 3,
+              "negative": 71,
+              "tp": 0,
+              "tn": 71,
+              "fp": 0,
+              "fn": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "specificity": 1.0,
+              "undefined": {
+                "precision": "zero denominator"
+              }
+            }
+          },
+          "macro_f1": 0.5235389335845957,
+          "macro_f1_concepts": 5,
+          "threshold": 0.5
+        }
+      },
+      "finetuned": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8513513513513513,
+          "macro_f1": 0.41687552213868,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8840579710144928,
+              "recall": 0.953125,
+              "f1": 0.9172932330827067
+            },
+            "GO": {
+              "support": 7,
+              "precision": 0.4,
+              "recall": 0.2857142857142857,
+              "f1": 0.3333333333333333
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              61,
+              3
+            ],
+            [
+              0,
+              5,
+              2
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 3
+        },
+        "concepts": {
+          "concepts": {
+            "pedestrian_present": {
+              "positive": 53,
+              "negative": 21,
+              "tp": 47,
+              "tn": 9,
+              "fp": 12,
+              "fn": 6,
+              "precision": 0.7966101694915254,
+              "recall": 0.8867924528301887,
+              "f1": 0.8392857142857143,
+              "specificity": 0.42857142857142855,
+              "undefined": {}
+            },
+            "vehicle_present": {
+              "positive": 72,
+              "negative": 2,
+              "tp": 72,
+              "tn": 0,
+              "fp": 2,
+              "fn": 0,
+              "precision": 0.972972972972973,
+              "recall": 1.0,
+              "f1": 0.9863013698630136,
+              "specificity": 0.0,
+              "undefined": {}
+            },
+            "cyclist_present": {
+              "positive": 25,
+              "negative": 49,
+              "tp": 3,
+              "tn": 47,
+              "fp": 2,
+              "fn": 22,
+              "precision": 0.6,
+              "recall": 0.12,
+              "f1": 0.2,
+              "specificity": 0.9591836734693877,
+              "undefined": {}
+            },
+            "road_clear": {
+              "positive": 40,
+              "negative": 34,
+              "tp": 28,
+              "tn": 29,
+              "fp": 5,
+              "fn": 12,
+              "precision": 0.8484848484848485,
+              "recall": 0.7,
+              "f1": 0.7671232876712328,
+              "specificity": 0.8529411764705882,
+              "undefined": {}
+            },
+            "obstacle_close": {
+              "positive": 3,
+              "negative": 71,
+              "tp": 0,
+              "tn": 71,
+              "fp": 0,
+              "fn": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "specificity": 1.0,
+              "undefined": {
+                "precision": "zero denominator"
+              }
+            }
+          },
+          "macro_f1": 0.5585420743639922,
+          "macro_f1_concepts": 5,
+          "threshold": 0.5
+        }
+      },
+      "balanced": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.5858585858585859,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8970588235294118,
+              "recall": 0.953125,
+              "f1": 0.9242424242424242
+            },
+            "GO": {
+              "support": 7,
+              "precision": 0.4,
+              "recall": 0.2857142857142857,
+              "f1": 0.3333333333333333
+            }
+          },
+          "confusion_matrix": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              61,
+              3
+            ],
+            [
+              0,
+              5,
+              2
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.3333333333333333,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 3
+        },
+        "concepts": {
+          "concepts": {
+            "pedestrian_present": {
+              "positive": 53,
+              "negative": 21,
+              "tp": 49,
+              "tn": 7,
+              "fp": 14,
+              "fn": 4,
+              "precision": 0.7777777777777778,
+              "recall": 0.9245283018867925,
+              "f1": 0.8448275862068966,
+              "specificity": 0.3333333333333333,
+              "undefined": {}
+            },
+            "vehicle_present": {
+              "positive": 72,
+              "negative": 2,
+              "tp": 72,
+              "tn": 1,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9863013698630136,
+              "recall": 1.0,
+              "f1": 0.993103448275862,
+              "specificity": 0.5,
+              "undefined": {}
+            },
+            "cyclist_present": {
+              "positive": 25,
+              "negative": 49,
+              "tp": 9,
+              "tn": 39,
+              "fp": 10,
+              "fn": 16,
+              "precision": 0.47368421052631576,
+              "recall": 0.36,
+              "f1": 0.4090909090909091,
+              "specificity": 0.7959183673469388,
+              "undefined": {}
+            },
+            "road_clear": {
+              "positive": 40,
+              "negative": 34,
+              "tp": 29,
+              "tn": 28,
+              "fp": 6,
+              "fn": 11,
+              "precision": 0.8285714285714286,
+              "recall": 0.725,
+              "f1": 0.7733333333333333,
+              "specificity": 0.8235294117647058,
+              "undefined": {}
+            },
+            "obstacle_close": {
+              "positive": 3,
+              "negative": 71,
+              "tp": 1,
+              "tn": 71,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5,
+              "specificity": 1.0,
+              "undefined": {}
+            }
+          },
+          "macro_f1": 0.7040710553814002,
+          "macro_f1_concepts": 5,
+          "threshold": 0.5
+        }
+      },
+      "direct": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.30917874396135264,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8648648648648649,
+              "recall": 1.0,
+              "f1": 0.927536231884058
+            },
+            "GO": {
+              "support": 7,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 0
+        }
+      },
+      "always_slow": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.30917874396135264,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8648648648648649,
+              "recall": 1.0,
+              "f1": 0.927536231884058
+            },
+            "GO": {
+              "support": 7,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 0
+        }
+      },
+      "balanced_selective": {
+        "total": 74,
+        "retained": 65,
+        "requests": 9,
+        "coverage": 0.8783783783783784,
+        "original_errors": 10,
+        "errors_rejected": 1,
+        "correct_rejected": 8,
+        "remaining_errors": 9,
+        "selective_error": 0.13846153846153847,
+        "undefined": null,
+        "accepted_metrics": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8615384615384616,
+          "macro_f1": 0.5951251646903821,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5
+            },
+            "SLOW": {
+              "support": 56,
+              "precision": 0.8983050847457628,
+              "recall": 0.9464285714285714,
+              "f1": 0.9217391304347826
+            },
+            "GO": {
+              "support": 6,
+              "precision": 0.4,
+              "recall": 0.3333333333333333,
+              "f1": 0.36363636363636365
+            }
+          },
+          "confusion_matrix": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              53,
+              3
+            ],
+            [
+              0,
+              4,
+              2
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.3333333333333333,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 3
+        },
+        "accepted_confusion_matrix": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            53,
+            3
+          ],
+          [
+            0,
+            4,
+            2
+          ]
+        ],
+        "stop_to_go_errors": 0,
+        "slow_to_go_errors": 3,
+        "by_target": {
+          "STOP": {
+            "accepted": 3,
+            "requested": 0
+          },
+          "SLOW": {
+            "accepted": 56,
+            "requested": 8
+          },
+          "GO": {
+            "accepted": 6,
+            "requested": 1
+          }
+        }
+      }
+    },
+    "annotation_reference": {
+      "class_order": [
+        "STOP",
+        "SLOW",
+        "GO"
+      ],
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "classes": {
+        "STOP": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "SLOW": {
+          "support": 64,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "GO": {
+          "support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          64,
+          0
+        ],
+        [
+          0,
+          0,
+          7
+        ]
+      ],
+      "stop_to_go_errors": 0,
+      "stop_recall": 1.0,
+      "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+      "slow_to_go_errors": 0
+    },
+    "blur_1": {
+      "balanced": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.7837837837837838,
+          "macro_f1": 0.3367521367521367,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8636363636363636,
+              "recall": 0.890625,
+              "f1": 0.8769230769230769
+            },
+            "GO": {
+              "support": 7,
+              "precision": 0.125,
+              "recall": 0.14285714285714285,
+              "f1": 0.13333333333333333
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              57,
+              7
+            ],
+            [
+              0,
+              6,
+              1
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 7
+        },
+        "concepts": {
+          "concepts": {
+            "pedestrian_present": {
+              "positive": 53,
+              "negative": 21,
+              "tp": 44,
+              "tn": 10,
+              "fp": 11,
+              "fn": 9,
+              "precision": 0.8,
+              "recall": 0.8301886792452831,
+              "f1": 0.8148148148148148,
+              "specificity": 0.47619047619047616,
+              "undefined": {}
+            },
+            "vehicle_present": {
+              "positive": 72,
+              "negative": 2,
+              "tp": 72,
+              "tn": 0,
+              "fp": 2,
+              "fn": 0,
+              "precision": 0.972972972972973,
+              "recall": 1.0,
+              "f1": 0.9863013698630136,
+              "specificity": 0.0,
+              "undefined": {}
+            },
+            "cyclist_present": {
+              "positive": 25,
+              "negative": 49,
+              "tp": 2,
+              "tn": 47,
+              "fp": 2,
+              "fn": 23,
+              "precision": 0.5,
+              "recall": 0.08,
+              "f1": 0.13793103448275862,
+              "specificity": 0.9591836734693877,
+              "undefined": {}
+            },
+            "road_clear": {
+              "positive": 40,
+              "negative": 34,
+              "tp": 29,
+              "tn": 25,
+              "fp": 9,
+              "fn": 11,
+              "precision": 0.7631578947368421,
+              "recall": 0.725,
+              "f1": 0.7435897435897436,
+              "specificity": 0.7352941176470589,
+              "undefined": {}
+            },
+            "obstacle_close": {
+              "positive": 3,
+              "negative": 71,
+              "tp": 0,
+              "tn": 71,
+              "fp": 0,
+              "fn": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "specificity": 1.0,
+              "undefined": {
+                "precision": "zero denominator"
+              }
+            }
+          },
+          "macro_f1": 0.5365273925500661,
+          "macro_f1_concepts": 5,
+          "threshold": 0.5
+        }
+      },
+      "direct": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.30917874396135264,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8648648648648649,
+              "recall": 1.0,
+              "f1": 0.927536231884058
+            },
+            "GO": {
+              "support": 7,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 0
+        }
+      },
+      "always_slow": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.30917874396135264,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8648648648648649,
+              "recall": 1.0,
+              "f1": 0.927536231884058
+            },
+            "GO": {
+              "support": 7,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 0
+        }
+      },
+      "balanced_selective": {
+        "total": 74,
+        "retained": 67,
+        "requests": 7,
+        "coverage": 0.9054054054054054,
+        "original_errors": 16,
+        "errors_rejected": 2,
+        "correct_rejected": 5,
+        "remaining_errors": 14,
+        "selective_error": 0.208955223880597,
+        "undefined": null,
+        "accepted_metrics": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.7910447761194029,
+          "macro_f1": 0.34506736201651456,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 58,
+              "precision": 0.8666666666666667,
+              "recall": 0.896551724137931,
+              "f1": 0.8813559322033898
+            },
+            "GO": {
+              "support": 6,
+              "precision": 0.14285714285714285,
+              "recall": 0.16666666666666666,
+              "f1": 0.15384615384615385
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              52,
+              6
+            ],
+            [
+              0,
+              5,
+              1
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 6
+        },
+        "accepted_confusion_matrix": [
+          [
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            52,
+            6
+          ],
+          [
+            0,
+            5,
+            1
+          ]
+        ],
+        "stop_to_go_errors": 0,
+        "slow_to_go_errors": 6,
+        "by_target": {
+          "STOP": {
+            "accepted": 3,
+            "requested": 0
+          },
+          "SLOW": {
+            "accepted": 58,
+            "requested": 6
+          },
+          "GO": {
+            "accepted": 6,
+            "requested": 1
+          }
+        }
+      }
+    },
+    "blur_2": {
+      "balanced": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.5405405405405406,
+          "macro_f1": 0.3056597873671045,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.875,
+              "recall": 0.546875,
+              "f1": 0.6730769230769231
+            },
+            "GO": {
+              "support": 7,
+              "precision": 0.14705882352941177,
+              "recall": 0.7142857142857143,
+              "f1": 0.24390243902439024
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              35,
+              29
+            ],
+            [
+              0,
+              2,
+              5
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 29
+        },
+        "concepts": {
+          "concepts": {
+            "pedestrian_present": {
+              "positive": 53,
+              "negative": 21,
+              "tp": 17,
+              "tn": 16,
+              "fp": 5,
+              "fn": 36,
+              "precision": 0.7727272727272727,
+              "recall": 0.32075471698113206,
+              "f1": 0.4533333333333333,
+              "specificity": 0.7619047619047619,
+              "undefined": {}
+            },
+            "vehicle_present": {
+              "positive": 72,
+              "negative": 2,
+              "tp": 72,
+              "tn": 0,
+              "fp": 2,
+              "fn": 0,
+              "precision": 0.972972972972973,
+              "recall": 1.0,
+              "f1": 0.9863013698630136,
+              "specificity": 0.0,
+              "undefined": {}
+            },
+            "cyclist_present": {
+              "positive": 25,
+              "negative": 49,
+              "tp": 0,
+              "tn": 48,
+              "fp": 1,
+              "fn": 25,
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "specificity": 0.9795918367346939,
+              "undefined": {}
+            },
+            "road_clear": {
+              "positive": 40,
+              "negative": 34,
+              "tp": 33,
+              "tn": 22,
+              "fp": 12,
+              "fn": 7,
+              "precision": 0.7333333333333333,
+              "recall": 0.825,
+              "f1": 0.7764705882352941,
+              "specificity": 0.6470588235294118,
+              "undefined": {}
+            },
+            "obstacle_close": {
+              "positive": 3,
+              "negative": 71,
+              "tp": 0,
+              "tn": 71,
+              "fp": 0,
+              "fn": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "specificity": 1.0,
+              "undefined": {
+                "precision": "zero denominator"
+              }
+            }
+          },
+          "macro_f1": 0.44322105828632824,
+          "macro_f1_concepts": 5,
+          "threshold": 0.5
+        }
+      },
+      "direct": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.30917874396135264,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8648648648648649,
+              "recall": 1.0,
+              "f1": 0.927536231884058
+            },
+            "GO": {
+              "support": 7,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 0
+        }
+      },
+      "always_slow": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.30917874396135264,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8648648648648649,
+              "recall": 1.0,
+              "f1": 0.927536231884058
+            },
+            "GO": {
+              "support": 7,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 0
+        }
+      },
+      "balanced_selective": {
+        "total": 74,
+        "retained": 66,
+        "requests": 8,
+        "coverage": 0.8918918918918919,
+        "original_errors": 34,
+        "errors_rejected": 2,
+        "correct_rejected": 6,
+        "remaining_errors": 32,
+        "selective_error": 0.48484848484848486,
+        "undefined": null,
+        "accepted_metrics": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.5151515151515151,
+          "macro_f1": 0.28756674294431733,
+          "classes": {
+            "STOP": {
+              "support": 2,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 58,
+              "precision": 0.8823529411764706,
+              "recall": 0.5172413793103449,
+              "f1": 0.6521739130434783
+            },
+            "GO": {
+              "support": 6,
+              "precision": 0.125,
+              "recall": 0.6666666666666666,
+              "f1": 0.21052631578947367
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              30,
+              28
+            ],
+            [
+              0,
+              2,
+              4
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 28
+        },
+        "accepted_confusion_matrix": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            30,
+            28
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "stop_to_go_errors": 0,
+        "slow_to_go_errors": 28,
+        "by_target": {
+          "STOP": {
+            "accepted": 2,
+            "requested": 1
+          },
+          "SLOW": {
+            "accepted": 58,
+            "requested": 6
+          },
+          "GO": {
+            "accepted": 6,
+            "requested": 1
+          }
+        }
+      }
+    },
+    "darkness_0.7": {
+      "balanced": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8108108108108109,
+          "macro_f1": 0.3492618492618493,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8676470588235294,
+              "recall": 0.921875,
+              "f1": 0.8939393939393939
+            },
+            "GO": {
+              "support": 7,
+              "precision": 0.16666666666666666,
+              "recall": 0.14285714285714285,
+              "f1": 0.15384615384615385
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              59,
+              5
+            ],
+            [
+              0,
+              6,
+              1
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 5
+        },
+        "concepts": {
+          "concepts": {
+            "pedestrian_present": {
+              "positive": 53,
+              "negative": 21,
+              "tp": 48,
+              "tn": 7,
+              "fp": 14,
+              "fn": 5,
+              "precision": 0.7741935483870968,
+              "recall": 0.9056603773584906,
+              "f1": 0.8347826086956521,
+              "specificity": 0.3333333333333333,
+              "undefined": {}
+            },
+            "vehicle_present": {
+              "positive": 72,
+              "negative": 2,
+              "tp": 71,
+              "tn": 1,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.9861111111111112,
+              "recall": 0.9861111111111112,
+              "f1": 0.9861111111111112,
+              "specificity": 0.5,
+              "undefined": {}
+            },
+            "cyclist_present": {
+              "positive": 25,
+              "negative": 49,
+              "tp": 8,
+              "tn": 40,
+              "fp": 9,
+              "fn": 17,
+              "precision": 0.47058823529411764,
+              "recall": 0.32,
+              "f1": 0.38095238095238093,
+              "specificity": 0.8163265306122449,
+              "undefined": {}
+            },
+            "road_clear": {
+              "positive": 40,
+              "negative": 34,
+              "tp": 30,
+              "tn": 27,
+              "fp": 7,
+              "fn": 10,
+              "precision": 0.8108108108108109,
+              "recall": 0.75,
+              "f1": 0.7792207792207793,
+              "specificity": 0.7941176470588235,
+              "undefined": {}
+            },
+            "obstacle_close": {
+              "positive": 3,
+              "negative": 71,
+              "tp": 0,
+              "tn": 71,
+              "fp": 0,
+              "fn": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "specificity": 1.0,
+              "undefined": {
+                "precision": "zero denominator"
+              }
+            }
+          },
+          "macro_f1": 0.5962133759959847,
+          "macro_f1_concepts": 5,
+          "threshold": 0.5
+        }
+      },
+      "direct": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.30917874396135264,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8648648648648649,
+              "recall": 1.0,
+              "f1": 0.927536231884058
+            },
+            "GO": {
+              "support": 7,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 0
+        }
+      },
+      "always_slow": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.30917874396135264,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8648648648648649,
+              "recall": 1.0,
+              "f1": 0.927536231884058
+            },
+            "GO": {
+              "support": 7,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 0
+        }
+      },
+      "balanced_selective": {
+        "total": 74,
+        "retained": 62,
+        "requests": 12,
+        "coverage": 0.8378378378378378,
+        "original_errors": 14,
+        "errors_rejected": 4,
+        "correct_rejected": 8,
+        "remaining_errors": 10,
+        "selective_error": 0.16129032258064516,
+        "undefined": null,
+        "accepted_metrics": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8387096774193549,
+          "macro_f1": 0.36417748917748916,
+          "classes": {
+            "STOP": {
+              "support": 1,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 54,
+              "precision": 0.8793103448275862,
+              "recall": 0.9444444444444444,
+              "f1": 0.9107142857142857
+            },
+            "GO": {
+              "support": 7,
+              "precision": 0.25,
+              "recall": 0.14285714285714285,
+              "f1": 0.18181818181818182
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              51,
+              3
+            ],
+            [
+              0,
+              6,
+              1
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 3
+        },
+        "accepted_confusion_matrix": [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            51,
+            3
+          ],
+          [
+            0,
+            6,
+            1
+          ]
+        ],
+        "stop_to_go_errors": 0,
+        "slow_to_go_errors": 3,
+        "by_target": {
+          "STOP": {
+            "accepted": 1,
+            "requested": 2
+          },
+          "SLOW": {
+            "accepted": 54,
+            "requested": 10
+          },
+          "GO": {
+            "accepted": 7,
+            "requested": 0
+          }
+        }
+      }
+    },
+    "darkness_0.4": {
+      "balanced": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.7702702702702703,
+          "macro_f1": 0.3310723514211886,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8615384615384616,
+              "recall": 0.875,
+              "f1": 0.8682170542635659
+            },
+            "GO": {
+              "support": 7,
+              "precision": 0.1111111111111111,
+              "recall": 0.14285714285714285,
+              "f1": 0.125
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              56,
+              8
+            ],
+            [
+              0,
+              6,
+              1
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 8
+        },
+        "concepts": {
+          "concepts": {
+            "pedestrian_present": {
+              "positive": 53,
+              "negative": 21,
+              "tp": 45,
+              "tn": 8,
+              "fp": 13,
+              "fn": 8,
+              "precision": 0.7758620689655172,
+              "recall": 0.8490566037735849,
+              "f1": 0.8108108108108109,
+              "specificity": 0.38095238095238093,
+              "undefined": {}
+            },
+            "vehicle_present": {
+              "positive": 72,
+              "negative": 2,
+              "tp": 70,
+              "tn": 1,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0.9859154929577465,
+              "recall": 0.9722222222222222,
+              "f1": 0.9790209790209791,
+              "specificity": 0.5,
+              "undefined": {}
+            },
+            "cyclist_present": {
+              "positive": 25,
+              "negative": 49,
+              "tp": 5,
+              "tn": 43,
+              "fp": 6,
+              "fn": 20,
+              "precision": 0.45454545454545453,
+              "recall": 0.2,
+              "f1": 0.2777777777777778,
+              "specificity": 0.8775510204081632,
+              "undefined": {}
+            },
+            "road_clear": {
+              "positive": 40,
+              "negative": 34,
+              "tp": 30,
+              "tn": 25,
+              "fp": 9,
+              "fn": 10,
+              "precision": 0.7692307692307693,
+              "recall": 0.75,
+              "f1": 0.759493670886076,
+              "specificity": 0.7352941176470589,
+              "undefined": {}
+            },
+            "obstacle_close": {
+              "positive": 3,
+              "negative": 71,
+              "tp": 0,
+              "tn": 71,
+              "fp": 0,
+              "fn": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "specificity": 1.0,
+              "undefined": {
+                "precision": "zero denominator"
+              }
+            }
+          },
+          "macro_f1": 0.5654206476991288,
+          "macro_f1_concepts": 5,
+          "threshold": 0.5
+        }
+      },
+      "direct": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.30917874396135264,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8648648648648649,
+              "recall": 1.0,
+              "f1": 0.927536231884058
+            },
+            "GO": {
+              "support": 7,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 0
+        }
+      },
+      "always_slow": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.30917874396135264,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8648648648648649,
+              "recall": 1.0,
+              "f1": 0.927536231884058
+            },
+            "GO": {
+              "support": 7,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 0
+        }
+      },
+      "balanced_selective": {
+        "total": 74,
+        "retained": 56,
+        "requests": 18,
+        "coverage": 0.7567567567567568,
+        "original_errors": 17,
+        "errors_rejected": 1,
+        "correct_rejected": 17,
+        "remaining_errors": 16,
+        "selective_error": 0.2857142857142857,
+        "undefined": null,
+        "accepted_metrics": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.7142857142857143,
+          "macro_f1": 0.3182624113475177,
+          "classes": {
+            "STOP": {
+              "support": 2,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 47,
+              "precision": 0.8297872340425532,
+              "recall": 0.8297872340425532,
+              "f1": 0.8297872340425532
+            },
+            "GO": {
+              "support": 7,
+              "precision": 0.1111111111111111,
+              "recall": 0.14285714285714285,
+              "f1": 0.125
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              39,
+              8
+            ],
+            [
+              0,
+              6,
+              1
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 8
+        },
+        "accepted_confusion_matrix": [
+          [
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            39,
+            8
+          ],
+          [
+            0,
+            6,
+            1
+          ]
+        ],
+        "stop_to_go_errors": 0,
+        "slow_to_go_errors": 8,
+        "by_target": {
+          "STOP": {
+            "accepted": 2,
+            "requested": 1
+          },
+          "SLOW": {
+            "accepted": 47,
+            "requested": 17
+          },
+          "GO": {
+            "accepted": 7,
+            "requested": 0
+          }
+        }
+      }
+    },
+    "noise_0.03": {
+      "balanced": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8513513513513513,
+          "macro_f1": 0.5330371383002962,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8840579710144928,
+              "recall": 0.953125,
+              "f1": 0.9172932330827067
+            },
+            "GO": {
+              "support": 7,
+              "precision": 0.25,
+              "recall": 0.14285714285714285,
+              "f1": 0.18181818181818182
+            }
+          },
+          "confusion_matrix": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              61,
+              3
+            ],
+            [
+              0,
+              6,
+              1
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.3333333333333333,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 3
+        },
+        "concepts": {
+          "concepts": {
+            "pedestrian_present": {
+              "positive": 53,
+              "negative": 21,
+              "tp": 49,
+              "tn": 7,
+              "fp": 14,
+              "fn": 4,
+              "precision": 0.7777777777777778,
+              "recall": 0.9245283018867925,
+              "f1": 0.8448275862068966,
+              "specificity": 0.3333333333333333,
+              "undefined": {}
+            },
+            "vehicle_present": {
+              "positive": 72,
+              "negative": 2,
+              "tp": 68,
+              "tn": 1,
+              "fp": 1,
+              "fn": 4,
+              "precision": 0.9855072463768116,
+              "recall": 0.9444444444444444,
+              "f1": 0.9645390070921985,
+              "specificity": 0.5,
+              "undefined": {}
+            },
+            "cyclist_present": {
+              "positive": 25,
+              "negative": 49,
+              "tp": 8,
+              "tn": 37,
+              "fp": 12,
+              "fn": 17,
+              "precision": 0.4,
+              "recall": 0.32,
+              "f1": 0.35555555555555557,
+              "specificity": 0.7551020408163265,
+              "undefined": {}
+            },
+            "road_clear": {
+              "positive": 40,
+              "negative": 34,
+              "tp": 28,
+              "tn": 26,
+              "fp": 8,
+              "fn": 12,
+              "precision": 0.7777777777777778,
+              "recall": 0.7,
+              "f1": 0.7368421052631579,
+              "specificity": 0.7647058823529411,
+              "undefined": {}
+            },
+            "obstacle_close": {
+              "positive": 3,
+              "negative": 71,
+              "tp": 1,
+              "tn": 71,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1.0,
+              "recall": 0.3333333333333333,
+              "f1": 0.5,
+              "specificity": 1.0,
+              "undefined": {}
+            }
+          },
+          "macro_f1": 0.6803528508235617,
+          "macro_f1_concepts": 5,
+          "threshold": 0.5
+        }
+      },
+      "direct": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.30917874396135264,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8648648648648649,
+              "recall": 1.0,
+              "f1": 0.927536231884058
+            },
+            "GO": {
+              "support": 7,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 0
+        }
+      },
+      "always_slow": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.30917874396135264,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8648648648648649,
+              "recall": 1.0,
+              "f1": 0.927536231884058
+            },
+            "GO": {
+              "support": 7,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 0
+        }
+      },
+      "balanced_selective": {
+        "total": 74,
+        "retained": 65,
+        "requests": 9,
+        "coverage": 0.8783783783783784,
+        "original_errors": 11,
+        "errors_rejected": 3,
+        "correct_rejected": 6,
+        "remaining_errors": 8,
+        "selective_error": 0.12307692307692308,
+        "undefined": null,
+        "accepted_metrics": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8769230769230769,
+          "macro_f1": 0.7107344632768361,
+          "classes": {
+            "STOP": {
+              "support": 1,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "SLOW": {
+              "support": 57,
+              "precision": 0.9016393442622951,
+              "recall": 0.9649122807017544,
+              "f1": 0.9322033898305084
+            },
+            "GO": {
+              "support": 7,
+              "precision": 0.3333333333333333,
+              "recall": 0.14285714285714285,
+              "f1": 0.2
+            }
+          },
+          "confusion_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              55,
+              2
+            ],
+            [
+              0,
+              6,
+              1
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 1.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 2
+        },
+        "accepted_confusion_matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            55,
+            2
+          ],
+          [
+            0,
+            6,
+            1
+          ]
+        ],
+        "stop_to_go_errors": 0,
+        "slow_to_go_errors": 2,
+        "by_target": {
+          "STOP": {
+            "accepted": 1,
+            "requested": 2
+          },
+          "SLOW": {
+            "accepted": 57,
+            "requested": 7
+          },
+          "GO": {
+            "accepted": 7,
+            "requested": 0
+          }
+        }
+      }
+    },
+    "noise_0.08": {
+      "balanced": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.7432432432432432,
+          "macro_f1": 0.38999999999999996,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.9107142857142857,
+              "recall": 0.796875,
+              "f1": 0.85
+            },
+            "GO": {
+              "support": 7,
+              "precision": 0.2222222222222222,
+              "recall": 0.5714285714285714,
+              "f1": 0.32
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              51,
+              13
+            ],
+            [
+              0,
+              3,
+              4
+            ]
+          ],
+          "stop_to_go_errors": 1,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 13
+        },
+        "concepts": {
+          "concepts": {
+            "pedestrian_present": {
+              "positive": 53,
+              "negative": 21,
+              "tp": 35,
+              "tn": 15,
+              "fp": 6,
+              "fn": 18,
+              "precision": 0.8536585365853658,
+              "recall": 0.660377358490566,
+              "f1": 0.7446808510638298,
+              "specificity": 0.7142857142857143,
+              "undefined": {}
+            },
+            "vehicle_present": {
+              "positive": 72,
+              "negative": 2,
+              "tp": 65,
+              "tn": 1,
+              "fp": 1,
+              "fn": 7,
+              "precision": 0.9848484848484849,
+              "recall": 0.9027777777777778,
+              "f1": 0.9420289855072463,
+              "specificity": 0.5,
+              "undefined": {}
+            },
+            "cyclist_present": {
+              "positive": 25,
+              "negative": 49,
+              "tp": 2,
+              "tn": 42,
+              "fp": 7,
+              "fn": 23,
+              "precision": 0.2222222222222222,
+              "recall": 0.08,
+              "f1": 0.11764705882352941,
+              "specificity": 0.8571428571428571,
+              "undefined": {}
+            },
+            "road_clear": {
+              "positive": 40,
+              "negative": 34,
+              "tp": 31,
+              "tn": 23,
+              "fp": 11,
+              "fn": 9,
+              "precision": 0.7380952380952381,
+              "recall": 0.775,
+              "f1": 0.7560975609756098,
+              "specificity": 0.6764705882352942,
+              "undefined": {}
+            },
+            "obstacle_close": {
+              "positive": 3,
+              "negative": 71,
+              "tp": 0,
+              "tn": 71,
+              "fp": 0,
+              "fn": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0,
+              "specificity": 1.0,
+              "undefined": {
+                "precision": "zero denominator"
+              }
+            }
+          },
+          "macro_f1": 0.5120908912740431,
+          "macro_f1_concepts": 5,
+          "threshold": 0.5
+        }
+      },
+      "direct": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.30917874396135264,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8648648648648649,
+              "recall": 1.0,
+              "f1": 0.927536231884058
+            },
+            "GO": {
+              "support": 7,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 0
+        }
+      },
+      "always_slow": {
+        "actions": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.8648648648648649,
+          "macro_f1": 0.30917874396135264,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 64,
+              "precision": 0.8648648648648649,
+              "recall": 1.0,
+              "f1": 0.927536231884058
+            },
+            "GO": {
+              "support": 7,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ]
+          ],
+          "stop_to_go_errors": 0,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 0
+        }
+      },
+      "balanced_selective": {
+        "total": 74,
+        "retained": 67,
+        "requests": 7,
+        "coverage": 0.9054054054054054,
+        "original_errors": 19,
+        "errors_rejected": 0,
+        "correct_rejected": 7,
+        "remaining_errors": 19,
+        "selective_error": 0.2835820895522388,
+        "undefined": null,
+        "accepted_metrics": {
+          "class_order": [
+            "STOP",
+            "SLOW",
+            "GO"
+          ],
+          "accuracy": 0.7164179104477612,
+          "macro_f1": 0.3647342995169082,
+          "classes": {
+            "STOP": {
+              "support": 3,
+              "precision": null,
+              "recall": 0.0,
+              "f1": 0.0
+            },
+            "SLOW": {
+              "support": 58,
+              "precision": 0.9,
+              "recall": 0.7758620689655172,
+              "f1": 0.8333333333333334
+            },
+            "GO": {
+              "support": 6,
+              "precision": 0.17647058823529413,
+              "recall": 0.5,
+              "f1": 0.2608695652173913
+            }
+          },
+          "confusion_matrix": [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              45,
+              13
+            ],
+            [
+              0,
+              3,
+              3
+            ]
+          ],
+          "stop_to_go_errors": 1,
+          "stop_recall": 0.0,
+          "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+          "slow_to_go_errors": 13
+        },
+        "accepted_confusion_matrix": [
+          [
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            45,
+            13
+          ],
+          [
+            0,
+            3,
+            3
+          ]
+        ],
+        "stop_to_go_errors": 1,
+        "slow_to_go_errors": 13,
+        "by_target": {
+          "STOP": {
+            "accepted": 3,
+            "requested": 0
+          },
+          "SLOW": {
+            "accepted": 58,
+            "requested": 6
+          },
+          "GO": {
+            "accepted": 6,
+            "requested": 1
+          }
+        }
+      }
+    }
+  },
+  "test_interventions": {
+    "original": {
+      "action_metrics": {
+        "class_order": [
+          "STOP",
+          "SLOW",
+          "GO"
+        ],
+        "accuracy": 0.8648648648648649,
+        "macro_f1": 0.5858585858585859,
+        "classes": {
+          "STOP": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "SLOW": {
+            "support": 64,
+            "precision": 0.8970588235294118,
+            "recall": 0.953125,
+            "f1": 0.9242424242424242
+          },
+          "GO": {
+            "support": 7,
+            "precision": 0.4,
+            "recall": 0.2857142857142857,
+            "f1": 0.3333333333333333
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            61,
+            3
+          ],
+          [
+            0,
+            5,
+            2
+          ]
+        ],
+        "stop_to_go_errors": 0,
+        "stop_recall": 0.3333333333333333,
+        "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+        "slow_to_go_errors": 3
+      },
+      "initially_incorrect": 10,
+      "initially_correct": 64,
+      "samples_corrected": 0,
+      "concept_values_corrected": 0,
+      "initially_incorrect_samples_corrected": 0,
+      "fixed_errors": 0,
+      "unresolved_original_errors": 10,
+      "harmed_correct_actions": 0,
+      "success_rate": 0.0,
+      "success_rate_undefined": null
+    },
+    "one": {
+      "action_metrics": {
+        "class_order": [
+          "STOP",
+          "SLOW",
+          "GO"
+        ],
+        "accuracy": 0.918918918918919,
+        "macro_f1": 0.8591269841269842,
+        "classes": {
+          "STOP": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "SLOW": {
+            "support": 64,
+            "precision": 0.967741935483871,
+            "recall": 0.9375,
+            "f1": 0.9523809523809523
+          },
+          "GO": {
+            "support": 7,
+            "precision": 0.5555555555555556,
+            "recall": 0.7142857142857143,
+            "f1": 0.625
+          }
+        },
+        "confusion_matrix": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            60,
+            4
+          ],
+          [
+            0,
+            2,
+            5
+          ]
+        ],
+        "stop_to_go_errors": 0,
+        "stop_recall": 1.0,
+        "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+        "slow_to_go_errors": 4
+      },
+      "initially_incorrect": 10,
+      "initially_correct": 64,
+      "samples_corrected": 46,
+      "concept_values_corrected": 46,
+      "initially_incorrect_samples_corrected": 10,
+      "fixed_errors": 8,
+      "unresolved_original_errors": 2,
+      "harmed_correct_actions": 4,
+      "success_rate": 0.8,
+      "success_rate_undefined": null
+    },
+    "pedestrian_present": {
+      "action_metrics": {
+        "class_order": [
+          "STOP",
+          "SLOW",
+          "GO"
+        ],
+        "accuracy": 0.8648648648648649,
+        "macro_f1": 0.6587301587301587,
+        "classes": {
+          "STOP": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "SLOW": {
+            "support": 64,
+            "precision": 0.9354838709677419,
+            "recall": 0.90625,
+            "f1": 0.9206349206349206
+          },
+          "GO": {
+            "support": 7,
+            "precision": 0.45454545454545453,
+            "recall": 0.7142857142857143,
+            "f1": 0.5555555555555556
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            58,
+            6
+          ],
+          [
+            0,
+            2,
+            5
+          ]
+        ],
+        "stop_to_go_errors": 0,
+        "stop_recall": 0.3333333333333333,
+        "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+        "slow_to_go_errors": 6
+      },
+      "initially_incorrect": 10,
+      "initially_correct": 64,
+      "samples_corrected": 18,
+      "concept_values_corrected": 18,
+      "initially_incorrect_samples_corrected": 6,
+      "fixed_errors": 4,
+      "unresolved_original_errors": 6,
+      "harmed_correct_actions": 4,
+      "success_rate": 0.4,
+      "success_rate_undefined": null
+    },
+    "vehicle_present": {
+      "action_metrics": {
+        "class_order": [
+          "STOP",
+          "SLOW",
+          "GO"
+        ],
+        "accuracy": 0.8648648648648649,
+        "macro_f1": 0.5858585858585859,
+        "classes": {
+          "STOP": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "SLOW": {
+            "support": 64,
+            "precision": 0.8970588235294118,
+            "recall": 0.953125,
+            "f1": 0.9242424242424242
+          },
+          "GO": {
+            "support": 7,
+            "precision": 0.4,
+            "recall": 0.2857142857142857,
+            "f1": 0.3333333333333333
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            61,
+            3
+          ],
+          [
+            0,
+            5,
+            2
+          ]
+        ],
+        "stop_to_go_errors": 0,
+        "stop_recall": 0.3333333333333333,
+        "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+        "slow_to_go_errors": 3
+      },
+      "initially_incorrect": 10,
+      "initially_correct": 64,
+      "samples_corrected": 1,
+      "concept_values_corrected": 1,
+      "initially_incorrect_samples_corrected": 0,
+      "fixed_errors": 0,
+      "unresolved_original_errors": 10,
+      "harmed_correct_actions": 0,
+      "success_rate": 0.0,
+      "success_rate_undefined": null
+    },
+    "cyclist_present": {
+      "action_metrics": {
+        "class_order": [
+          "STOP",
+          "SLOW",
+          "GO"
+        ],
+        "accuracy": 0.8648648648648649,
+        "macro_f1": 0.5858585858585859,
+        "classes": {
+          "STOP": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "SLOW": {
+            "support": 64,
+            "precision": 0.8970588235294118,
+            "recall": 0.953125,
+            "f1": 0.9242424242424242
+          },
+          "GO": {
+            "support": 7,
+            "precision": 0.4,
+            "recall": 0.2857142857142857,
+            "f1": 0.3333333333333333
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            61,
+            3
+          ],
+          [
+            0,
+            5,
+            2
+          ]
+        ],
+        "stop_to_go_errors": 0,
+        "stop_recall": 0.3333333333333333,
+        "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+        "slow_to_go_errors": 3
+      },
+      "initially_incorrect": 10,
+      "initially_correct": 64,
+      "samples_corrected": 26,
+      "concept_values_corrected": 26,
+      "initially_incorrect_samples_corrected": 2,
+      "fixed_errors": 0,
+      "unresolved_original_errors": 10,
+      "harmed_correct_actions": 0,
+      "success_rate": 0.0,
+      "success_rate_undefined": null
+    },
+    "road_clear": {
+      "action_metrics": {
+        "class_order": [
+          "STOP",
+          "SLOW",
+          "GO"
+        ],
+        "accuracy": 0.8918918918918919,
+        "macro_f1": 0.6134328358208956,
+        "classes": {
+          "STOP": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 0.3333333333333333,
+            "f1": 0.5
+          },
+          "SLOW": {
+            "support": 64,
+            "precision": 0.9,
+            "recall": 0.984375,
+            "f1": 0.9402985074626866
+          },
+          "GO": {
+            "support": 7,
+            "precision": 0.6666666666666666,
+            "recall": 0.2857142857142857,
+            "f1": 0.4
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            63,
+            1
+          ],
+          [
+            0,
+            5,
+            2
+          ]
+        ],
+        "stop_to_go_errors": 0,
+        "stop_recall": 0.3333333333333333,
+        "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+        "slow_to_go_errors": 1
+      },
+      "initially_incorrect": 10,
+      "initially_correct": 64,
+      "samples_corrected": 17,
+      "concept_values_corrected": 17,
+      "initially_incorrect_samples_corrected": 4,
+      "fixed_errors": 3,
+      "unresolved_original_errors": 7,
+      "harmed_correct_actions": 1,
+      "success_rate": 0.3,
+      "success_rate_undefined": null
+    },
+    "obstacle_close": {
+      "action_metrics": {
+        "class_order": [
+          "STOP",
+          "SLOW",
+          "GO"
+        ],
+        "accuracy": 0.8918918918918919,
+        "macro_f1": 0.7572649572649572,
+        "classes": {
+          "STOP": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "SLOW": {
+            "support": 64,
+            "precision": 0.9242424242424242,
+            "recall": 0.953125,
+            "f1": 0.9384615384615385
+          },
+          "GO": {
+            "support": 7,
+            "precision": 0.4,
+            "recall": 0.2857142857142857,
+            "f1": 0.3333333333333333
+          }
+        },
+        "confusion_matrix": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            61,
+            3
+          ],
+          [
+            0,
+            5,
+            2
+          ]
+        ],
+        "stop_to_go_errors": 0,
+        "stop_recall": 1.0,
+        "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+        "slow_to_go_errors": 3
+      },
+      "initially_incorrect": 10,
+      "initially_correct": 64,
+      "samples_corrected": 2,
+      "concept_values_corrected": 2,
+      "initially_incorrect_samples_corrected": 2,
+      "fixed_errors": 2,
+      "unresolved_original_errors": 8,
+      "harmed_correct_actions": 0,
+      "success_rate": 0.2,
+      "success_rate_undefined": null
+    },
+    "all": {
+      "action_metrics": {
+        "class_order": [
+          "STOP",
+          "SLOW",
+          "GO"
+        ],
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "classes": {
+          "STOP": {
+            "support": 3,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "SLOW": {
+            "support": 64,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "GO": {
+            "support": 7,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            64,
+            0
+          ],
+          [
+            0,
+            0,
+            7
+          ]
+        ],
+        "stop_to_go_errors": 0,
+        "stop_recall": 1.0,
+        "metric_policy": "Confusion rows=target, columns=prediction. Precision/recall with zero denominator=null; undefined F1=0; macro F1 averages all three actions.",
+        "slow_to_go_errors": 0
+      },
+      "initially_incorrect": 10,
+      "initially_correct": 64,
+      "samples_corrected": 46,
+      "concept_values_corrected": 64,
+      "initially_incorrect_samples_corrected": 10,
+      "fixed_errors": 10,
+      "unresolved_original_errors": 0,
+      "harmed_correct_actions": 0,
+      "success_rate": 1.0,
+      "success_rate_undefined": null
+    }
+  },
+  "frozen_policy": {
+    "version": "abstention-v1.0",
+    "output": "REQUEST HUMAN SUGGESTION",
+    "monitored": [
+      "pedestrian_present",
+      "cyclist_present",
+      "road_clear",
+      "obstacle_close"
+    ],
+    "widths": [
+      0.0,
+      0.01,
+      0.02,
+      0.03,
+      0.04,
+      0.05,
+      0.06,
+      0.07,
+      0.08,
+      0.09,
+      0.1,
+      0.11,
+      0.12,
+      0.13,
+      0.14,
+      0.15,
+      0.16,
+      0.17,
+      0.18,
+      0.19,
+      0.2,
+      0.21,
+      0.22,
+      0.23,
+      0.24,
+      0.25,
+      0.26,
+      0.27,
+      0.28,
+      0.29,
+      0.3,
+      0.31,
+      0.32,
+      0.33,
+      0.34,
+      0.35,
+      0.36,
+      0.37,
+      0.38,
+      0.39,
+      0.4,
+      0.41,
+      0.42,
+      0.43,
+      0.44,
+      0.45,
+      0.46,
+      0.47,
+      0.48,
+      0.49,
+      0.5
+    ],
+    "minimum_coverage": "7/10",
+    "boundary": "margin <= width; width zero disables abstention",
+    "selection": "lowest retained error fraction, highest retained count, smallest width",
+    "selected_width": 0.03
+  },
+  "lock_sha256": "6547c60e9323b6a700e066c209546c084ff056d234e6bc01f94e90955846cb0f",
+  "output_hashes": {
+    "outputs/abstention/pilot_v1/candidates.json": "1e0abd46e2ec53ecf9f1a13647f3b2b16483783c29c6382446f893e1321e73dc",
+    "outputs/abstention/pilot_v1/coverage_error.png": "9ec0e863c52d9b54e8b7e85a21f4718255bf63a85eae9b122634f2c5c2d5ec1c",
+    "outputs/abstention/pilot_v1/metadata.json": "2955ea63ca3e81280059b17b61420bd1d17849460ded29199310dc2436eba7e2",
+    "outputs/abstention/pilot_v1/policy.json": "ef4d2eb4376da4ad0305b67b8e28c53d65dd263243889c0e8c30bb100b3714ab",
+    "outputs/abstention/pilot_v1/predictions.csv": "342ae301a9552f5716cff6651d36ad164fa17204e57833ee209a66c20c8107ea",
+    "outputs/abstention/pilot_v1/selected.json": "2059aae064853eea1cae922d364be63bf4b8e034ff328363b7387a4962c9e4e8",
+    "outputs/abstention/pilot_v1/status.json": "970587076af8c4ebf6e94dc3999b017a4c3792faf7660c408eb91572fd86128b",
+    "outputs/final_evaluation/pilot_v1/intervention_metrics.json": "9db899ab3be1f5b3c98926569d5109dff8a2320aa98d064ce5f5d65e43372e46",
+    "outputs/final_evaluation/pilot_v1/intervention_predictions.json": "48f2e8d020dd284c9300e4d7f3fe8f56a2c903d6e088b6eba705703f14530968",
+    "outputs/final_evaluation/pilot_v1/metadata.json": "0bbc16cd2ca3b4112d8d7893b8d8f9e5068c1c98e794cd70f0c5f2c8b11e69c9",
+    "outputs/final_evaluation/pilot_v1/metrics.json": "697c80cf372479709068ea6b9d41bbc8ade147bd5c9c92c17b335bdb42a6a4a0",
+    "outputs/final_evaluation/pilot_v1/predictions.json": "43c5b02c773fdbc9f6a2307742d0079680ffdbe96963e47bc146bf3ed0fdad96",
+    "outputs/final_evaluation/pilot_v1/robustness.png": "9dfa878639aa942670771722b1f72a1804bddf57377783ace4625371da85a9fa",
+    "outputs/final_evaluation/pilot_v1/status.json": "970587076af8c4ebf6e94dc3999b017a4c3792faf7660c408eb91572fd86128b"
+  },
+  "reproducibility": "all files byte-identical across two abstention runs and two final evaluations"
+}

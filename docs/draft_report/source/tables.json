@@ -1,0 +1,393 @@
+{
+  "dataset": [
+    [
+      "Split",
+      "Images",
+      "STOP",
+      "SLOW",
+      "GO"
+    ],
+    [
+      [
+        "Training",
+        342,
+        10,
+        300,
+        32
+      ],
+      [
+        "Validation",
+        74,
+        3,
+        64,
+        7
+      ],
+      [
+        "Test",
+        74,
+        3,
+        64,
+        7
+      ],
+      [
+        "Total",
+        490,
+        16,
+        428,
+        46
+      ]
+    ],
+    null
+  ],
+  "validation": [
+    [
+      "Model",
+      "Concept\nmacro F1",
+      "Category\nacc. (%)",
+      "Category\nmacro F1",
+      "STOP\nrecall"
+    ],
+    [
+      [
+        "V1",
+        "0.496",
+        "86.49",
+        "0.309",
+        "0.000"
+      ],
+      [
+        "V2",
+        "0.517",
+        "81.08",
+        "0.349",
+        "0.000"
+      ],
+      [
+        "V3 balanced",
+        "0.714",
+        "85.14",
+        "0.657",
+        "1.000"
+      ],
+      [
+        "Direct",
+        "—",
+        "86.49",
+        "0.309",
+        "0.000"
+      ],
+      [
+        "Always SLOW",
+        "—",
+        "86.49",
+        "0.309",
+        "0.000"
+      ]
+    ],
+    null
+  ],
+  "test": [
+    [
+      "Model",
+      "Accuracy\n(%)",
+      "Macro\nF1",
+      "STOP\nrecall",
+      "SLOW\n→ GO"
+    ],
+    [
+      [
+        "V1",
+        "86.49",
+        "0.309",
+        "0.000",
+        0
+      ],
+      [
+        "V2",
+        "85.14",
+        "0.417",
+        "0.000",
+        3
+      ],
+      [
+        "V3 balanced",
+        "86.49",
+        "0.586",
+        "0.333",
+        3
+      ],
+      [
+        "Direct",
+        "86.49",
+        "0.309",
+        "0.000",
+        0
+      ],
+      [
+        "Always SLOW",
+        "86.49",
+        "0.309",
+        "0.000",
+        0
+      ]
+    ],
+    "All five methods have zero STOP-to-GO errors on clean test images."
+  ],
+  "confusion": [
+    [
+      "Target \\ Predicted",
+      "STOP",
+      "SLOW",
+      "GO"
+    ],
+    [
+      [
+        "STOP",
+        1,
+        2,
+        0
+      ],
+      [
+        "SLOW",
+        0,
+        61,
+        3
+      ],
+      [
+        "GO",
+        0,
+        5,
+        2
+      ]
+    ],
+    null
+  ],
+  "concepts": [
+    [
+      "Concept",
+      "Pos./\nneg.",
+      "Prec.",
+      "Recall",
+      "F1",
+      "Spec."
+    ],
+    [
+      [
+        "Pedestrian",
+        "53/21",
+        "0.778",
+        "0.925",
+        "0.845",
+        "0.333"
+      ],
+      [
+        "Vehicle",
+        "72/2",
+        "0.986",
+        "1.000",
+        "0.993",
+        "0.500"
+      ],
+      [
+        "Cyclist",
+        "25/49",
+        "0.474",
+        "0.360",
+        "0.409",
+        "0.796"
+      ],
+      [
+        "Road clear",
+        "40/34",
+        "0.829",
+        "0.725",
+        "0.773",
+        "0.824"
+      ],
+      [
+        "Close obs.",
+        "3/71",
+        "1.000",
+        "0.333",
+        "0.500",
+        "1.000"
+      ]
+    ],
+    "Prec. = precision; Spec. = specificity. Macro F1 = 0.7041 across all five concepts."
+  ],
+  "intervention": [
+    [
+      "Trial",
+      "Images\nedited",
+      "Fixed\n/10",
+      "New\nharms",
+      "Acc.\n(%)",
+      "Macro\nF1"
+    ],
+    [
+      [
+        "No edit",
+        0,
+        "0/10",
+        0,
+        "86.49",
+        "0.586"
+      ],
+      [
+        "One (fixed order)",
+        46,
+        "8/10",
+        4,
+        "91.89",
+        "0.859"
+      ],
+      [
+        "Pedestrian",
+        18,
+        "4/10",
+        4,
+        "86.49",
+        "0.659"
+      ],
+      [
+        "Vehicle",
+        1,
+        "0/10",
+        0,
+        "86.49",
+        "0.586"
+      ],
+      [
+        "Cyclist",
+        26,
+        "0/10",
+        0,
+        "86.49",
+        "0.586"
+      ],
+      [
+        "Road clear",
+        17,
+        "3/10",
+        1,
+        "89.19",
+        "0.613"
+      ],
+      [
+        "Close obs.",
+        2,
+        "2/10",
+        0,
+        "89.19",
+        "0.757"
+      ],
+      [
+        "All concepts",
+        46,
+        "10/10",
+        0,
+        "100.00",
+        "1.000"
+      ]
+    ],
+    "Each named-concept trial starts from the original predictions. Assisted results use annotation answers."
+  ],
+  "selective": [
+    [
+      "Split",
+      "Keep /\nrequest",
+      "Errors\nrejected",
+      "Correct\nrejected",
+      "Errors\nleft",
+      "Retained\nerror (%)"
+    ],
+    [
+      [
+        "Validation",
+        "62/12",
+        2,
+        10,
+        9,
+        "14.52"
+      ],
+      [
+        "Test",
+        "65/9",
+        1,
+        8,
+        9,
+        "13.85"
+      ]
+    ],
+    null
+  ],
+  "corruptions": [
+    [
+      "Condition",
+      "Acc.\n(%)",
+      "Requests",
+      "Coverage\n(%)",
+      "Retained\nerror (%)",
+      "STOP\n→ GO"
+    ],
+    [
+      [
+        "Clean",
+        "86.49",
+        9,
+        "87.84",
+        "13.85",
+        0
+      ],
+      [
+        "Blur 1",
+        "78.38",
+        7,
+        "90.54",
+        "20.90",
+        0
+      ],
+      [
+        "Blur 2",
+        "54.05",
+        8,
+        "89.19",
+        "48.48",
+        0
+      ],
+      [
+        "Dark 0.7",
+        "81.08",
+        12,
+        "83.78",
+        "16.13",
+        0
+      ],
+      [
+        "Dark 0.4",
+        "77.03",
+        18,
+        "75.68",
+        "28.57",
+        0
+      ],
+      [
+        "Noise 0.03",
+        "85.14",
+        9,
+        "87.84",
+        "12.31",
+        0
+      ],
+      [
+        "Noise 0.08",
+        "74.32",
+        7,
+        "90.54",
+        "28.36",
+        1
+      ]
+    ],
+    "STOP → GO counts accepted errors only. Direct accuracy is 86.49% in every condition."
+  ]
+}

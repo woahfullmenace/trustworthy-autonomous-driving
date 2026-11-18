@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-18",
+  "pdf_pages": 9,
+  "figures": 6,
+  "tables": 8,
+  "references": 8,
+  "source_hashes_checked": 106,
+  "source_hash_mismatches": 0,
+  "key_result_assertions": "passed",
+  "layout_and_content_checks": "passed",
+  "rendered_page_review": "All nine pages visually inspected for clipping, legibility, figures, captions and table breaks.",
+  "pages": [
+    {
+      "page": 1,
+      "words_in_extracted_text": 659,
+      "figures": 1,
+      "text_within_margins": true
+    },
+    {
+      "page": 2,
+      "words_in_extracted_text": 685,
+      "figures": 1,
+      "text_within_margins": true
+    },
+    {
+      "page": 3,
+      "words_in_extracted_text": 847,
+      "figures": 0,
+      "text_within_margins": true
+    },
+    {
+      "page": 4,
+      "words_in_extracted_text": 738,
+      "figures": 1,
+      "text_within_margins": true
+    },
+    {
+      "page": 5,
+      "words_in_extracted_text": 718,
+      "figures": 1,
+      "text_within_margins": true
+    },
+    {
+      "page": 6,
+      "words_in_extracted_text": 721,
+      "figures": 0,
+      "text_within_margins": true
+    },
+    {
+      "page": 7,
+      "words_in_extracted_text": 613,
+      "figures": 1,
+      "text_within_margins": true
+    },
+    {
+      "page": 8,
+      "words_in_extracted_text": 676,
+      "figures": 1,
+      "text_within_margins": true
+    },
+    {
+      "page": 9,
+      "words_in_extracted_text": 665,
+      "figures": 0,
+      "text_within_margins": true
+    }
+  ],
+  "deliverable_sha256": {
+    "IEEE_Coursework_Draft.docx": "c40bdcd34890980651490174dedc7999442b6c011e78b0f1198cb51accfca65c",
+    "IEEE_Coursework_Draft.pdf": "199a578f3baf578b6ecf74ef9c96457b2205b9d111d7cf04755c17c87febb7f2"
+  },
+  "scope": "Report preparation only; no experiment, model inference, training, commit or push."
+}

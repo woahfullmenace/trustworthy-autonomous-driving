@@ -50,9 +50,23 @@ Eligibility chunk completed 2026-10-14. See DATASET_POLICY.md. The 49 directly i
 
 - [x] Measure action improvements and harms after simulated concept corrections; see CONCEPT_INTERVENTION.md.
 - [x] Freeze intervention-v1.0 priority and report success over all 11 initial errors; 10 fixed, 2 newly harmed.
-- [ ] Tune safety-concept uncertainty ranges using validation data only.
-- [ ] Report coverage, selective error, and non-abstained STOP-to-GO errors.
-- [ ] Evaluate blur, darkness, and noise on held-out images with fixed severities/seeds.
-- [ ] Report per-concept precision/recall/F1 and action accuracy/macro F1.
-- [ ] Discuss proxy-target bias, probability calibration, and small-sample limitations.
-- [ ] Save reproducible configurations, checkpoints, plots, and final report.
+- [x] Select concept uncertainty width on validation only; REQUEST HUMAN SUGGESTION, width 0.03.
+- [x] Report coverage, retained error, false requests and non-abstained STOP-to-GO errors on validation/test.
+- [x] Evaluate blur, darkness and noise on all 74 held-out images with frozen severities/seeds.
+- [x] Report concept precision/recall/F1 and category accuracy/macro F1 for final held-out evaluation.
+- [x] Discuss synthetic-target circularity, tree-policy deviations, calibration and small samples.
+- [x] Preserve checkpoints; save frozen evaluation manifest, plots, byte-identical repeats and final report.
+
+
+## Final handoff: 2026-11-05
+
+- [x] Reproduce all four saved validation predictions before opening test photographs (max difference 0).
+- [x] Freeze the model/source identities and protocol before restoring the 74 test images.
+- [x] Run clean test comparison, test intervention and six corruption conditions without retuning.
+- [x] Repeat abstention and final evaluation; all artifacts match byte-for-byte.
+- [x] Build validation-only local demo with manual suggestions and explicit uncertainty requests.
+- [x] Verify the JavaScript tree for all 32 inputs and exercise desktop/mobile Chrome interactions.
+- [x] Pass all 242 tests and preserve prior labels, splits, model artifacts and proposal.
+- [x] Write docs/FINAL_REPORT.md and docs/FINAL_RESULTS.json; retain negative findings.
+
+Scope completed without retraining, dataset expansion, commits, pushes or merges. The branch remains uncertainty-based-request-human-control. Test results are final evaluation evidence, not new tuning data. Historical milestone text above describes what was known at each stage.

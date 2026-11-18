@@ -10,3 +10,6 @@ outputs/*
 *.pth
 *.zip
 .env
+
+# Temporary Microsoft Office lock files
+~$*
